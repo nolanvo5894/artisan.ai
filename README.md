@@ -30,6 +30,7 @@ Customer message
 - **Multi-tenant storefronts** — Each business gets its own branded page at `/b/{slug}`
 - **AI proposal generation** — 3 tiered options (budget, mid, premium) with descriptions and pricing
 - **RAG-powered context** — Proposals are grounded in the business's actual catalog and pricing via Gradient Knowledge Bases
+- **Real-time trend research** — Before crafting proposals, Gemini grounded search finds current styles, colors, and popular approaches so every proposal reflects what's trending right now
 - **Owner dashboard** — View incoming proposals, manage catalog, track status
 - **Catalog management** — Upload pricing via CSV, JSON, Markdown, or plain text; auto-synced to Knowledge Base
 - **AI image generation** — Visual mockups via Gradient's fal-ai/flux/schnell model accompany each proposal option
@@ -74,7 +75,7 @@ Create a `.env` file:
 DO_API_TOKEN=your-digitalocean-api-token
 MODEL_ACCESS_KEY=your-gradient-model-access-key
 
-# Gemini (for image generation)
+# Gemini (for trend research via grounded search)
 GEMINI_API_KEY=your-gemini-api-key
 
 # Optional: pre-existing Knowledge Base for the demo bakery
