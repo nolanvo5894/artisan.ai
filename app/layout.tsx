@@ -16,7 +16,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "CreativeAI — AI-Powered Proposals",
+  title: "artisan.ai — AI-Powered Proposals",
   description: "Create an AI-powered business site in seconds. Any creative business — paste your catalog, get instant proposals.",
 };
 

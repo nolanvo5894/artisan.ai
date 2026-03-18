@@ -100,7 +100,7 @@ export default function SetupPage() {
       <nav className="border-b border-warm-border bg-paper/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link href="/owner" className="flex items-center gap-2.5">
-            <span className="font-heading text-xl text-foreground">Creative<span className="italic text-accent">AI</span></span>
+            <span className="font-heading text-xl text-foreground">artisan<span className="italic text-accent">.ai</span></span>
           </Link>
           <Link href="/owner" className="text-[13px] text-clay hover:text-foreground transition-colors">
             Back to Dashboard

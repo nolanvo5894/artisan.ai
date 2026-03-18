@@ -34,7 +34,7 @@ export default function RoleSelectionPage() {
         <div className="mb-20 text-center animate-fade-in-up">
           <p className="text-ash text-xs font-medium tracking-[0.3em] uppercase mb-6">Welcome to</p>
           <h1 className="font-heading text-6xl md:text-8xl font-light tracking-tight text-foreground leading-none">
-            Creative<span className="italic text-accent font-normal">AI</span>
+            artisan<span className="italic text-accent font-normal">.ai</span>
           </h1>
           <div className="flex items-center justify-center gap-4 mt-6">
             <div className="w-8 h-px bg-warm-border" />
