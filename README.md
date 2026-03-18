@@ -8,18 +8,20 @@ Customers describe what they need, and AI generates 3 tailored proposals with pr
 
 artisan.ai is powered end-to-end by [DigitalOcean Gradient AI Platform](https://docs.digitalocean.com/products/gradient-ai-platform/):
 
-- **Serverless Inference** — Proposal generation via Gradient's hosted `openai-gpt-oss-120b` model through the OpenAI-compatible `/v1/` endpoint (`inference.do-ai.run`). Zero infrastructure to manage — just send requests.
+- **Serverless Inference (LLM)** — Proposal generation via Gradient's hosted `openai-gpt-oss-120b` model through the OpenAI-compatible `/v1/` endpoint (`inference.do-ai.run`). Zero infrastructure to manage — just send requests.
+- **Serverless Inference (Image)** — Visual mockup generation via Gradient's hosted `fal-ai/flux/schnell` model through the async invoke API. Each proposal option gets a studio-quality product photo generated on-demand.
 - **Knowledge Bases (RAG)** — Each business's catalog, pricing rules, and style guides are indexed into a Gradient Knowledge Base. When a customer request comes in, we retrieve the most relevant catalog context via the KB retrieval API (`kbaas.do-ai.run`) before generating proposals. New businesses get a KB created automatically via the API.
-- **Gemini API** — Used for visual mockup generation alongside each proposal option.
+- **Gemini API** — Grounded search via Gemini 2.5 Flash with Google Search tool for real-time trend research (styles, colors, popular approaches).
 
 ### How the AI pipeline works
 
 ```
 Customer message
     → Retrieve relevant catalog context from Gradient Knowledge Base (RAG)
-    → Send context + request to Gradient Serverless Inference (LLM)
+    → Fetch real-time trends via Gemini grounded search
+    → Send context + trends + request to Gradient Serverless Inference (LLM)
     → LLM returns 3 structured proposal options (JSON)
-    → Generate visual mockups via Gemini
+    → Generate visual mockups via Gradient Serverless Inference (fal-ai/flux/schnell)
     → Display proposals to customer
 ```
 
@@ -30,7 +32,7 @@ Customer message
 - **RAG-powered context** — Proposals are grounded in the business's actual catalog and pricing via Gradient Knowledge Bases
 - **Owner dashboard** — View incoming proposals, manage catalog, track status
 - **Catalog management** — Upload pricing via CSV, JSON, Markdown, or plain text; auto-synced to Knowledge Base
-- **AI image generation** — Visual mockups accompany each proposal option
+- **AI image generation** — Visual mockups via Gradient's fal-ai/flux/schnell model accompany each proposal option
 
 ## Demo Businesses
 
@@ -46,9 +48,10 @@ Customer message
 
 | Layer | Technology |
 |-------|-----------|
-| **AI Inference** | DigitalOcean Gradient AI — Serverless Inference (`openai-gpt-oss-120b`) |
+| **AI Inference (LLM)** | DigitalOcean Gradient AI — Serverless Inference (`openai-gpt-oss-120b`) |
+| **AI Inference (Image)** | DigitalOcean Gradient AI — Serverless Inference (`fal-ai/flux/schnell`) |
 | **RAG / Knowledge** | DigitalOcean Gradient AI — Knowledge Bases |
-| **Image Generation** | Gemini API |
+| **Trend Research** | Gemini 2.5 Flash (grounded search) |
 | **Framework** | Next.js 16 (App Router) |
 | **Database** | SQLite (via better-sqlite3) |
 | **Styling** | Tailwind CSS 4 |
@@ -109,7 +112,8 @@ data/                   # Bakery demo catalog files
 lib/
   gradient.ts           # Gradient AI serverless inference + KB retrieval
   kb.ts                 # Knowledge Base CRUD (create, update, delete)
-  gemini.ts             # Gemini image generation
+  gemini.ts             # Gemini grounded search (trend research)
+  image.ts              # Gradient fal-ai/flux/schnell image generation
   db.ts                 # SQLite database layer
   prompts.ts            # System prompts for proposal generation
 scripts/                # Seed scripts
