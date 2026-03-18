@@ -77,6 +77,7 @@ export interface ProposalOption {
   };
   suggested_add_ons: { item: string; price: number }[];
   lead_time: string;
+  image_url?: string | null;
 }
 
 export interface Proposal {

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getBusinessBySlug, createProposal } from '@/lib/db';
 import { retrieveContext, generateProposals } from '@/lib/gradient';
+import { searchTrends } from '@/lib/gemini';
+import { generateProposalImages } from '@/lib/image';
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   try {
@@ -15,9 +17,31 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
       return NextResponse.json({ error: 'Message is required' }, { status: 400 });
     }
 
-    const context = await retrieveContext(message, business);
-    const options = await generateProposals(message, context, business);
-    const proposal = createProposal(business.id, message, options);
+    // Step 1: Retrieve catalog context + search trends (parallel)
+    const [context, trends] = await Promise.all([
+      retrieveContext(message, business),
+      searchTrends(message, business.business_type),
+    ]);
+
+    // Step 2: Combine context with trends
+    const fullContext = trends
+      ? `${context}\n\n--- Current Industry Trends ---\n${trends}`
+      : context;
+
+    // Step 3: Generate proposals
+    const options = await generateProposals(message, fullContext, business);
+
+    // Step 4: Generate images for all 3 proposals (parallel)
+    const imageUrls = await generateProposalImages(options, business);
+
+    // Step 5: Attach images to options
+    const optionsWithImages = options.map((opt, i) => ({
+      ...opt,
+      image_url: imageUrls[i] || null,
+    }));
+
+    // Step 6: Save and return
+    const proposal = createProposal(business.id, message, optionsWithImages);
 
     return NextResponse.json({
       proposal_id: proposal.id,

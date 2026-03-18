@@ -50,7 +50,8 @@ You MUST respond with valid JSON only — no markdown, no explanation, no code f
 - All prices must be mathematically correct based on the pricing/catalog data provided
 - If the customer mentions a quantity or size, scale appropriately
 - Suggest relevant add-ons that complement the order
-- Lead time should be realistic for a ${business_type}`;
+- Lead time should be realistic for a ${business_type}
+- If trend information is provided, incorporate current trends into your proposals to make them feel fresh and on-trend`;
 }
 
 export function buildConfigPrompt(name: string, businessType: string, description: string): string {

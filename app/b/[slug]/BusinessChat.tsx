@@ -5,64 +5,16 @@ import ChatInput from '@/components/ChatInput';
 import ProposalList from '@/components/ProposalList';
 import type { ProposalOption, BusinessConfig } from '@/lib/db';
 
-const colorBg: Record<string, string> = {
-  pink: 'from-pink-50 via-white to-amber-50',
-  blue: 'from-blue-50 via-white to-indigo-50',
-  green: 'from-green-50 via-white to-emerald-50',
-  amber: 'from-amber-50 via-white to-yellow-50',
-  purple: 'from-purple-50 via-white to-pink-50',
-  red: 'from-red-50 via-white to-orange-50',
-  indigo: 'from-indigo-50 via-white to-blue-50',
-  teal: 'from-teal-50 via-white to-cyan-50',
-  orange: 'from-orange-50 via-white to-amber-50',
-};
-
-const colorBtn: Record<string, string> = {
-  pink: 'bg-pink-500 hover:bg-pink-600',
-  blue: 'bg-blue-500 hover:bg-blue-600',
-  green: 'bg-green-500 hover:bg-green-600',
-  amber: 'bg-amber-500 hover:bg-amber-600',
-  purple: 'bg-purple-500 hover:bg-purple-600',
-  red: 'bg-red-500 hover:bg-red-600',
-  indigo: 'bg-indigo-500 hover:bg-indigo-600',
-  teal: 'bg-teal-500 hover:bg-teal-600',
-  orange: 'bg-orange-500 hover:bg-orange-600',
-};
-
-const colorBubble: Record<string, string> = {
-  pink: 'bg-pink-500',
-  blue: 'bg-blue-500',
-  green: 'bg-green-500',
-  amber: 'bg-amber-500',
-  purple: 'bg-purple-500',
-  red: 'bg-red-500',
-  indigo: 'bg-indigo-500',
-  teal: 'bg-teal-500',
-  orange: 'bg-orange-500',
-};
-
-const colorChip: Record<string, string> = {
-  pink: 'hover:border-pink-300 hover:text-pink-600',
-  blue: 'hover:border-blue-300 hover:text-blue-600',
-  green: 'hover:border-green-300 hover:text-green-600',
-  amber: 'hover:border-amber-300 hover:text-amber-600',
-  purple: 'hover:border-purple-300 hover:text-purple-600',
-  red: 'hover:border-red-300 hover:text-red-600',
-  indigo: 'hover:border-indigo-300 hover:text-indigo-600',
-  teal: 'hover:border-teal-300 hover:text-teal-600',
-  orange: 'hover:border-orange-300 hover:text-orange-600',
-};
-
-const colorSpinner: Record<string, string> = {
-  pink: 'text-pink-500',
-  blue: 'text-blue-500',
-  green: 'text-green-500',
-  amber: 'text-amber-500',
-  purple: 'text-purple-500',
-  red: 'text-red-500',
-  indigo: 'text-indigo-500',
-  teal: 'text-teal-500',
-  orange: 'text-orange-500',
+const accentMap: Record<string, { bubble: string; chip: string; spinner: string }> = {
+  pink:   { bubble: 'bg-rose-700',    chip: 'hover:border-rose-300 hover:text-rose-700',    spinner: 'text-rose-600' },
+  blue:   { bubble: 'bg-sky-700',     chip: 'hover:border-sky-300 hover:text-sky-700',      spinner: 'text-sky-600' },
+  green:  { bubble: 'bg-emerald-700', chip: 'hover:border-emerald-300 hover:text-emerald-700', spinner: 'text-emerald-600' },
+  amber:  { bubble: 'bg-amber-700',   chip: 'hover:border-amber-300 hover:text-amber-700',  spinner: 'text-amber-600' },
+  purple: { bubble: 'bg-purple-700',  chip: 'hover:border-purple-300 hover:text-purple-700', spinner: 'text-purple-600' },
+  red:    { bubble: 'bg-red-700',     chip: 'hover:border-red-300 hover:text-red-700',      spinner: 'text-red-600' },
+  indigo: { bubble: 'bg-indigo-700',  chip: 'hover:border-indigo-300 hover:text-indigo-700', spinner: 'text-indigo-600' },
+  teal:   { bubble: 'bg-teal-700',    chip: 'hover:border-teal-300 hover:text-teal-700',    spinner: 'text-teal-600' },
+  orange: { bubble: 'bg-orange-700',  chip: 'hover:border-orange-300 hover:text-orange-700', spinner: 'text-orange-600' },
 };
 
 interface ChatMessage {
@@ -86,11 +38,7 @@ export default function BusinessChat({ slug, businessName, config }: BusinessCha
   const [booked, setBooked] = useState(false);
 
   const color = config.primary_color || 'blue';
-  const bg = colorBg[color] || colorBg.blue;
-  const btn = colorBtn[color] || colorBtn.blue;
-  const bubble = colorBubble[color] || colorBubble.blue;
-  const chip = colorChip[color] || colorChip.blue;
-  const spinner = colorSpinner[color] || colorSpinner.blue;
+  const colors = accentMap[color] || accentMap.blue;
 
   const handleSend = async (message: string) => {
     setMessages(prev => [...prev, { role: 'user', content: message }]);
@@ -116,7 +64,7 @@ export default function BusinessChat({ slug, businessName, config }: BusinessCha
         ...prev,
         {
           role: 'assistant',
-          content: `Here are 3 ${config.proposal_noun} proposals tailored just for you! Each one brings a unique take on your vision. Take a look and pick your favorite:`,
+          content: `Here are 3 ${config.proposal_noun} proposals tailored to your vision. Each offers a unique approach — take a look and choose your favorite:`,
         },
       ]);
     } catch (err) {
@@ -151,13 +99,14 @@ export default function BusinessChat({ slug, businessName, config }: BusinessCha
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <div className={`bg-gradient-to-br ${bg} py-16 px-6`}>
+      <div className="px-6 pt-14 pb-10" style={{ background: 'linear-gradient(180deg, #FAF6F0 0%, #F7F3ED 100%)' }}>
         <div className="max-w-3xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-stone-900 mb-4">
+          <p className="text-ash text-xs tracking-[0.25em] uppercase mb-4 animate-fade-in-up">Tell us your vision</p>
+          <h1 className="font-heading text-3xl md:text-4xl font-light text-foreground mb-3 animate-fade-in-up" style={{ animationDelay: '0.05s' }}>
             {config.tagline}
           </h1>
-          <p className="text-lg text-stone-500 mb-8">
-            Tell us what you&apos;re looking for in plain language, and our AI will craft 3 personalized {config.proposal_noun} proposals with pricing — in seconds.
+          <p className="text-clay text-sm max-w-lg mx-auto animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+            Describe what you&apos;re looking for, and our AI will craft 3 bespoke {config.proposal_noun} proposals with mockups and pricing.
           </p>
         </div>
       </div>
@@ -167,16 +116,16 @@ export default function BusinessChat({ slug, businessName, config }: BusinessCha
         {/* Messages */}
         <div className="space-y-4 mb-6">
           {messages.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-stone-400 text-sm mb-6">Try something like:</p>
-              <div className="flex flex-wrap gap-3 justify-center">
+            <div className="text-center py-10 animate-fade-in">
+              <p className="text-ash text-xs tracking-wider uppercase mb-5">Try something like</p>
+              <div className="flex flex-wrap gap-2.5 justify-center max-w-xl mx-auto">
                 {(config.suggestion_chips.length > 0 ? config.suggestion_chips : [
                   `I need a custom ${config.item_noun} for a special occasion`,
                 ]).map((suggestion) => (
                   <button
                     key={suggestion}
                     onClick={() => handleSend(suggestion)}
-                    className={`text-sm text-stone-600 bg-white border border-stone-200 rounded-full px-4 py-2 ${chip} transition-all`}
+                    className={`text-[13px] text-clay bg-paper border border-warm-border rounded-full px-4 py-2 ${colors.chip} transition-all duration-200 hover:-translate-y-0.5`}
                   >
                     {suggestion}
                   </button>
@@ -191,10 +140,10 @@ export default function BusinessChat({ slug, businessName, config }: BusinessCha
               className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'} animate-fade-in-up`}
             >
               <div
-                className={`max-w-xl rounded-2xl px-5 py-3 ${
+                className={`max-w-xl rounded-2xl px-5 py-3 text-[14px] leading-relaxed ${
                   msg.role === 'user'
-                    ? `${bubble} text-white`
-                    : 'bg-white border border-stone-200 text-stone-700'
+                    ? `${colors.bubble} text-white`
+                    : 'bg-paper border border-warm-border text-foreground'
                 }`}
               >
                 {msg.content}
@@ -204,13 +153,13 @@ export default function BusinessChat({ slug, businessName, config }: BusinessCha
 
           {loading && (
             <div className="flex justify-start animate-fade-in-up">
-              <div className="bg-white border border-stone-200 rounded-2xl px-5 py-3 text-stone-500">
-                <div className="flex items-center gap-2">
-                  <svg className={`animate-spin h-4 w-4 ${spinner}`} viewBox="0 0 24 24">
+              <div className="bg-paper border border-warm-border rounded-2xl px-5 py-3 text-clay text-sm">
+                <div className="flex items-center gap-2.5">
+                  <svg className={`animate-spin h-3.5 w-3.5 ${colors.spinner}`} viewBox="0 0 24 24">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                   </svg>
-                  Creating your custom proposals...
+                  <span>Crafting your proposals...</span>
                 </div>
               </div>
             </div>
@@ -219,7 +168,7 @@ export default function BusinessChat({ slug, businessName, config }: BusinessCha
 
         {/* Error */}
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 text-red-700 text-sm">
+          <div className="bg-red-50 border border-red-200/60 rounded-xl p-4 mb-6 text-red-800 text-sm">
             {error}
           </div>
         )}
@@ -234,22 +183,27 @@ export default function BusinessChat({ slug, businessName, config }: BusinessCha
             />
 
             {selectedIndex !== null && !booked && (
-              <div className="mt-6 text-center animate-fade-in-up">
+              <div className="mt-8 text-center animate-fade-in-up">
                 <button
                   onClick={handleBook}
-                  className={`${btn} text-white px-8 py-3 rounded-xl font-medium transition-all active:scale-95`}
+                  className="bg-accent text-white px-8 py-3.5 rounded-xl text-sm font-medium transition-all hover:bg-accent-hover active:scale-[0.98]"
                 >
-                  Book &quot;{proposals[selectedIndex].name}&quot; — ${proposals[selectedIndex].pricing.total}
+                  Book &quot;{proposals[selectedIndex].name}&quot; &mdash; ${proposals[selectedIndex].pricing.total}
                 </button>
               </div>
             )}
 
             {booked && (
-              <div className="mt-6 text-center bg-green-50 border border-green-200 rounded-xl p-6 animate-fade-in-up">
-                <h3 className="text-lg font-bold text-green-800 mb-2">Booking Confirmed!</h3>
-                <p className="text-green-700">
-                  Your &quot;{proposals[selectedIndex!].name}&quot; has been sent to the {businessName} team for review.
-                  We&apos;ll get back to you within 24 hours with final confirmation.
+              <div className="mt-8 text-center bg-olive/[0.04] border border-olive/20 rounded-2xl p-8 animate-scale-in">
+                <div className="w-12 h-12 rounded-full bg-olive/10 flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-5 h-5 text-olive" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                </div>
+                <h3 className="font-heading text-lg text-foreground mb-2">Booking Confirmed</h3>
+                <p className="text-clay text-sm max-w-md mx-auto">
+                  Your &quot;{proposals[selectedIndex!].name}&quot; has been sent to {businessName} for review.
+                  You&apos;ll hear back within 24 hours.
                 </p>
               </div>
             )}
@@ -257,7 +211,7 @@ export default function BusinessChat({ slug, businessName, config }: BusinessCha
         )}
 
         {/* Input */}
-        <div className="sticky bottom-0 bg-gradient-to-t from-[#faf9f7] via-[#faf9f7] pt-4 pb-6">
+        <div className="sticky bottom-0 bg-gradient-to-t from-cream via-cream pt-4 pb-6">
           <ChatInput
             onSend={handleSend}
             disabled={loading}

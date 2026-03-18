@@ -12,16 +12,21 @@ interface ProposalListProps {
 
 export default function ProposalList({ options, selectedIndex, onSelect, showSelectButton = true }: ProposalListProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
       {options.map((option, index) => (
-        <ProposalCard
+        <div
           key={index}
-          option={option}
-          index={index}
-          onSelect={onSelect}
-          selected={selectedIndex === index}
-          showSelectButton={showSelectButton}
-        />
+          className="animate-fade-in-up"
+          style={{ animationDelay: `${0.08 * index}s` }}
+        >
+          <ProposalCard
+            option={option}
+            index={index}
+            onSelect={onSelect}
+            selected={selectedIndex === index}
+            showSelectButton={showSelectButton}
+          />
+        </div>
       ))}
     </div>
   );
