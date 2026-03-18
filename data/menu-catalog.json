@@ -1,0 +1,58 @@
+[
+  {
+    "type": "Custom Birthday Cake",
+    "sizes": ["6-inch", "8-inch", "10-inch", "Tiered"],
+    "base_price": [45, 65, 85, 150],
+    "description": "Fully customizable birthday cakes with your choice of flavor, filling, and decoration. Perfect for any age or theme.",
+    "serves": ["6-8", "10-14", "16-20", "25-40"]
+  },
+  {
+    "type": "Wedding Cake",
+    "sizes": ["2-tier", "3-tier", "4-tier"],
+    "base_price": [250, 375, 550],
+    "description": "Elegant wedding cakes crafted with premium ingredients. Includes a tasting session and design consultation.",
+    "serves": ["40-60", "75-100", "120-150"]
+  },
+  {
+    "type": "Cupcake Set",
+    "sizes": ["12-pack", "24-pack", "48-pack"],
+    "base_price": [36, 65, 120],
+    "description": "Gourmet cupcakes available in matching or assorted flavors. Great for parties, corporate events, or dessert tables.",
+    "serves": ["12", "24", "48"]
+  },
+  {
+    "type": "Sheet Cake",
+    "sizes": ["Quarter Sheet", "Half Sheet", "Full Sheet"],
+    "base_price": [35, 55, 90],
+    "description": "Classic sheet cakes ideal for office parties, school events, and large gatherings. Easy to serve and share.",
+    "serves": ["12-16", "24-32", "48-64"]
+  },
+  {
+    "type": "Specialty Dessert Cake",
+    "sizes": ["6-inch", "8-inch", "10-inch"],
+    "base_price": [55, 80, 110],
+    "description": "Unique dessert cakes including cheesecakes, mousse cakes, and layered trifle cakes. For the adventurous palate.",
+    "serves": ["6-8", "10-14", "16-20"]
+  },
+  {
+    "type": "Cake Pops",
+    "sizes": ["12-pack", "24-pack", "48-pack"],
+    "base_price": [24, 42, 78],
+    "description": "Bite-sized cake pops dipped in chocolate or candy coating. Perfect party favors and dessert table additions.",
+    "serves": ["12", "24", "48"]
+  },
+  {
+    "type": "Drip Cake",
+    "sizes": ["6-inch", "8-inch", "10-inch"],
+    "base_price": [60, 85, 115],
+    "description": "Trendy drip cakes with ganache drip effect, topped with macarons, berries, or candy. Instagram-worthy showstoppers.",
+    "serves": ["6-8", "10-14", "16-20"]
+  },
+  {
+    "type": "Naked / Semi-Naked Cake",
+    "sizes": ["6-inch", "8-inch", "10-inch", "Tiered"],
+    "base_price": [50, 70, 95, 160],
+    "description": "Rustic-style cakes with minimal frosting, showcasing beautiful layers. Decorated with fresh flowers, fruit, or herbs.",
+    "serves": ["6-8", "10-14", "16-20", "25-40"]
+  }
+]
