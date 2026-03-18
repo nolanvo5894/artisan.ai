@@ -49,8 +49,9 @@ export async function generateImage(prompt: string): Promise<string | null> {
       if (!statusRes.ok) continue;
 
       const statusData = await statusRes.json();
+      const status = statusData.status?.toLowerCase();
 
-      if (statusData.status === 'completed') {
+      if (status === 'completed') {
         const images = statusData.output?.images ?? statusData.result?.images;
         if (images && images.length > 0) {
           return images[0].url ?? null;
@@ -58,7 +59,7 @@ export async function generateImage(prompt: string): Promise<string | null> {
         return null;
       }
 
-      if (statusData.status === 'failed') {
+      if (status === 'failed') {
         console.error('Image gen failed:', statusData);
         return null;
       }
@@ -80,7 +81,7 @@ export async function generateProposalImages(
     const detailsStr = Object.entries(opt.details)
       .map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`)
       .join(', ');
-    return `Professional product photo of a ${business.business_type} ${opt.name}: ${opt.description}. Details: ${detailsStr}. High quality, studio lighting, appealing presentation.`;
+    return `Professional product photo of a ${business.business_type} ${opt.name}: ${opt.description}. Details: ${detailsStr}. Complete white background, high quality, studio lighting, appealing presentation.`;
   });
 
   const results = await Promise.allSettled(

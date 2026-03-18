@@ -152,6 +152,30 @@ export function listBusinesses(): Business[] {
   })) as Business[];
 }
 
+export function updateBusiness(
+  id: string,
+  updates: {
+    name?: string;
+    description?: string | null;
+    catalog_data?: string | null;
+    kb_uuid?: string | null;
+    config?: BusinessConfig;
+  }
+): Business | null {
+  const d = getDb();
+  const sets: string[] = [];
+  const values: unknown[] = [];
+  if (updates.name !== undefined) { sets.push('name = ?'); values.push(updates.name); }
+  if (updates.description !== undefined) { sets.push('description = ?'); values.push(updates.description); }
+  if (updates.catalog_data !== undefined) { sets.push('catalog_data = ?'); values.push(updates.catalog_data); }
+  if (updates.kb_uuid !== undefined) { sets.push('kb_uuid = ?'); values.push(updates.kb_uuid); }
+  if (updates.config !== undefined) { sets.push('config = ?'); values.push(JSON.stringify(updates.config)); }
+  if (sets.length === 0) return getBusinessById(id);
+  values.push(id);
+  d.prepare(`UPDATE businesses SET ${sets.join(', ')} WHERE id = ?`).run(...values);
+  return getBusinessById(id);
+}
+
 // --- Proposal functions ---
 
 export function createProposal(businessId: string, customerMessage: string, options: ProposalOption[]): Proposal {

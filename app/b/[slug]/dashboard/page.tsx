@@ -8,10 +8,6 @@ export default async function DashboardPage({ params }: { params: Promise<{ slug
   if (!business) notFound();
 
   return (
-    <BusinessDashboard
-      slug={slug}
-      businessName={business.name}
-      proposalNoun={business.config.proposal_noun}
-    />
+    <BusinessDashboard business={JSON.parse(JSON.stringify(business))} />
   );
 }
